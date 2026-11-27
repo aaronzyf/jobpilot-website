@@ -1,0 +1,25 @@
+---
+import { gallery } from '../data/site';
+---
+
+<section class="screens section" id="screens">
+  <div class="shell">
+    <div class="section-head reveal">
+      <span class="eyebrow">{gallery.eyebrow}</span>
+      <h2 class="display">{gallery.title}</h2>
+      <p>{gallery.lede}</p>
+    </div>
+
+    <div class="gallery-grid">
+      {gallery.items.map((item, i) => (
+        <figure class="screen-card reveal" style={`--delay:${(i % 2) * 80}ms`}>
+          <img src={item.src} alt={item.alt} loading="lazy" decoding="async" />
+          <figcaption class="screen-cap">
+            <span>{item.label}</span>
+            <span class="meta">{item.meta}</span>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>

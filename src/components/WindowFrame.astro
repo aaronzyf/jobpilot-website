@@ -1,0 +1,21 @@
+---
+interface Props {
+  src: string;
+  alt: string;
+  title?: string;
+  tag?: string;
+  loading?: 'eager' | 'lazy';
+  class?: string;
+}
+
+const { src, alt, title = 'jobpilot — 本地工作台', tag = '', loading = 'lazy', class: cls = '' } = Astro.props;
+---
+
+<div class:list={['window', cls]}>
+  <div class="window-bar" aria-hidden="true">
+    <span class="window-dots"><i></i><i></i><i></i></span>
+    <span class="window-title">{title}</span>
+    {tag && <span class="window-tag">{tag}</span>}
+  </div>
+  <img src={src} alt={alt} loading={loading} decoding="async" />
+</div>

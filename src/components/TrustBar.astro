@@ -1,0 +1,15 @@
+---
+import { reasons } from '../data/site';
+---
+
+<section class="why" id="why">
+  <div class="shell why-grid">
+    {reasons.map((item, i) => (
+      <div class="why-item reveal" style={`--delay:${i * 90}ms`}>
+        <span class="why-index">{item.index}</span>
+        <h3>{item.title}</h3>
+        <p>{item.body}</p>
+      </div>
+    ))}
+  </div>
+</section>

@@ -1,0 +1,27 @@
+---
+import { faq } from '../data/site';
+---
+
+<section class="faq section" id="faq">
+  <div class="shell faq-grid">
+    <div class="faq-side reveal">
+      <div class="section-head">
+        <span class="eyebrow">{faq.eyebrow}</span>
+        <h2 class="display">{faq.title}</h2>
+        <p>这一版没有隐藏的账本。能做什么、还差什么，都写在页面上。</p>
+      </div>
+    </div>
+
+    <div class="faq-list reveal">
+      {faq.items.map((item) => (
+        <details class="faq-item">
+          <summary>
+            <span>{item.q}</span>
+            <span class="plus" aria-hidden="true"></span>
+          </summary>
+          <p>{item.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

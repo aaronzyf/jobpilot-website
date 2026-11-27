@@ -1,0 +1,22 @@
+---
+import { nav, site } from '../data/site';
+---
+
+<header class="site-nav">
+  <div class="shell nav-inner">
+    <a class="brand" href="#top" aria-label="Jobpilot 首页">
+      <span class="brand-mark" aria-hidden="true">j</span>
+      <span>{site.name}</span>
+      <span class="brand-version">v{site.version}</span>
+    </a>
+
+    <nav class="nav-links" aria-label="主导航">
+      {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+    </nav>
+
+    <div class="nav-actions">
+      <a class="btn btn-ghost btn-sm" href={site.repo} rel="noopener">GitHub</a>
+      <a class="btn btn-primary btn-sm" href="#download">获取第一版</a>
+    </div>
+  </div>
+</header>

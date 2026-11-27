@@ -1,0 +1,35 @@
+---
+import WindowFrame from './WindowFrame.astro';
+import type { Feature } from '../data/site';
+
+interface Props {
+  feature: Feature;
+}
+
+const { feature } = Astro.props;
+---
+
+<article class:list={['feature', feature.flip && 'flip', feature.wide && 'wide']}>
+  <div class="feature-copy reveal">
+    <span class="feature-label">{feature.index}<span>{feature.label}</span></span>
+    <h3>{feature.title}</h3>
+    <p>{feature.body}</p>
+    <ul class="points">
+      {feature.points.map((point) => <li>{point}</li>)}
+    </ul>
+  </div>
+
+  <div class:list={['feature-media reveal', feature.shots.length > 1 && 'two']}>
+    {feature.shots.map((shot, i) => (
+      <div>
+        <WindowFrame src={shot.src} alt={shot.alt} title={`jobpilot — ${feature.label}`} />
+        {feature.shots.length === 1 && (
+          <div class="shot-cap">
+            <span>{shot.caption}</span>
+            <span>{feature.index} / {feature.label}</span>
+          </div>
+        )}
+      </div>
+    ))}
+  </div>
+</article>

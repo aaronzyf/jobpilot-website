@@ -1,0 +1,20 @@
+---
+import { download } from '../data/site';
+---
+
+<section class="get shell" id="download">
+  <div class="get-panel reveal">
+    <div class="get-copy">
+      <span class="eyebrow">{download.eyebrow}</span>
+      <h2 class="display">{download.title}</h2>
+      <p>{download.lede}</p>
+    </div>
+    <div class="get-actions">
+      <a class="btn btn-primary" href={download.primary.href} rel="noopener">
+        {download.primary.label}<span class="arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="btn btn-ghost" href={download.secondary.href} rel="noopener">{download.secondary.label}</a>
+      <span class="get-note">{download.note}</span>
+    </div>
+  </div>
+</section>
