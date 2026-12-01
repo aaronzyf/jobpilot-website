@@ -1,8 +1,9 @@
 import { defineConfig } from 'astro/config';
 
-// 官网第一阶段只做本地静态预览：无服务端、无数据库、无登录。
-// 素材全部来自 public/，不依赖仓库外的相对路径。
+// Deployed as a GitHub Pages project site: https://aaronzyf.github.io/jobpilot-website/
 export default defineConfig({
+  site: 'https://aaronzyf.github.io',
+  base: '/jobpilot-website',
   build: {
     inlineStylesheets: 'auto',
   },

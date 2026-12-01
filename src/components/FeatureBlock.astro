@@ -1,5 +1,6 @@
 ---
 import type { LandingCopy } from '../data/landing';
+import { withBase } from '../lib/paths';
 interface Props { copy: LandingCopy; index: number }
 const { copy, index } = Astro.props;
 const feature = copy.features[index];
@@ -9,7 +10,7 @@ const kinds = ['discover', 'apply', 'conversations', 'interviews'];
   <div class="feature-label"><span>{String(index + 1).padStart(2, '0')}</span><span>{feature.label}</span></div>
   <h3>{feature.title}</h3>
   <p class="feature-body">{feature.body}</p>
-  {index === 0 && <div class="detail-crop jobs-crop"><img src="/screenshots/figma-jobs.png" alt={copy.jobsAlt} width="1440" height="900" loading="lazy" decoding="async" /></div>}
+  {index === 0 && <div class="detail-crop jobs-crop"><img src={withBase('/screenshots/figma-jobs.png')} alt={copy.jobsAlt} width="1440" height="900" loading="lazy" decoding="async" /></div>}
   {index === 1 && <div class="threshold-panel">
     <div class="threshold-values"><span>{copy.cutoff}</span><span>{copy.auto}</span></div>
     <div class="threshold-track" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -21,5 +22,5 @@ const kinds = ['discover', 'apply', 'conversations', 'interviews'];
     <p class="message reply">{copy.reply}</p>
     <p class="conversation-note">{copy.conversationNote}</p>
   </div>}
-  {index === 3 && <div class="detail-crop interviews-crop"><img src="/screenshots/figma-interviews.png" alt={copy.interviewsAlt} width="1440" height="900" loading="lazy" decoding="async" /></div>}
+  {index === 3 && <div class="detail-crop interviews-crop"><img src={withBase('/screenshots/figma-interviews.png')} alt={copy.interviewsAlt} width="1440" height="900" loading="lazy" decoding="async" /></div>}
 </article>

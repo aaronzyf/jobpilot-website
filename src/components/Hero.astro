@@ -2,6 +2,7 @@
 import WindowFrame from './WindowFrame.astro';
 import HeroAtmosphere from './HeroAtmosphere.astro';
 import type { LandingCopy, Locale } from '../data/landing';
+import { withBase } from '../lib/paths';
 interface Props { copy: LandingCopy; locale: Locale }
 const { copy, locale } = Astro.props;
 ---
@@ -14,13 +15,13 @@ const { copy, locale } = Astro.props;
       <p class="hero-lede desktop-copy">{copy.lede}</p>
       <p class="hero-lede mobile-copy">{copy.mobileLede}</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href={locale === 'zh' ? '/download/' : '/en/download/'}>{copy.downloadAction}</a>
+        <a class="btn btn-primary" href={withBase(locale === 'zh' ? '/download/' : '/en/download/')}>{copy.downloadAction}</a>
         <a class="btn btn-ghost" href="#workflow">{copy.secondary}</a>
       </div>
       <p class="hero-meta">{copy.meta}</p>
     </div>
     <div class="hero-visual" id="product">
-      <WindowFrame src="/screenshots/figma-dashboard.png" alt={copy.shotAlt} title="jobpilot  /  overview" tag={copy.preview} loading="eager" />
+      <WindowFrame src={withBase('/screenshots/figma-dashboard.png')} alt={copy.shotAlt} title="jobpilot  /  overview" tag={copy.preview} loading="eager" />
     </div>
     <div class="hero-caption">{copy.captions.map(caption => <span>{caption}</span>)}</div>
   </div>

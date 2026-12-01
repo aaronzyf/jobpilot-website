@@ -1,9 +1,10 @@
 ---
 import type { LandingCopy, Locale } from '../data/landing';
+import { stripBase, withBase } from '../lib/paths';
 interface Props { copy: LandingCopy; locale: Locale; footer?: boolean }
 const { copy, locale, footer = false } = Astro.props;
-const pagePath = Astro.url.pathname.replace(/^\/en(?=\/|$)/, '') || '/';
-const alternatePath = locale === 'zh' ? `/en${pagePath}` : pagePath;
+const pagePath = stripBase(Astro.url.pathname).replace(/^\/en(?=\/|$)/, '') || '/';
+const alternatePath = withBase(locale === 'zh' ? `/en${pagePath}` : pagePath);
 ---
 <div class:list={['display-controls', { 'footer-controls': footer }]}>
   <a class="language-control" href={alternatePath} lang={locale === 'zh' ? 'en' : 'zh-CN'} hreflang={locale === 'zh' ? 'en' : 'zh-CN'} aria-label={copy.languageLabel}>

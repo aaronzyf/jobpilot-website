@@ -6,12 +6,13 @@ import HeroAtmosphere from './HeroAtmosphere.astro';
 import { landing, type Locale } from '../data/landing';
 import { downloadCopy, installers } from '../data/downloads';
 import '../styles/download.css';
+import { withBase } from '../lib/paths';
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const copy = landing[locale];
 const downloads = downloadCopy[locale];
-const homePath = locale === 'zh' ? '/' : '/en/';
+const homePath = withBase(locale === 'zh' ? '/' : '/en/');
 ---
 <Base title={downloads.title} description={downloads.description} locale={locale} preloadProduct={false}>
   <Nav copy={copy} locale={locale} page="download" />

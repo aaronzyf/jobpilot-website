@@ -42,3 +42,11 @@ public/screenshots/      产品实拍截图（源文件在仓库根 screenshots/
 下载页文案和安装包地址读取位于 `src/data/downloads.ts`，页面组装位于 `src/components/DownloadPage.astro`。
 
 首页与下载页共用 `HeroAtmosphere.astro` 的首屏光效：蓝紫色柔光与少量缓慢漂浮的粒子，随网页主题调整颜色。手机端减少粒子数量，系统设置“减少动态效果”时停止动画，装饰层不会遮挡鼠标或键盘操作。
+
+## 部署
+
+站点发布在 GitHub Pages 项目页：<https://aaronzyf.github.io/jobpilot-website/>。推送到 `main` 分支后，`.github/workflows/deploy.yml` 会自动构建并发布；也可在 Actions 页面手动触发。
+
+站点运行在 `/jobpilot-website/` 子路径下。所有页面链接和 `public/` 资源引用都通过 `src/lib/paths.ts` 添加站点前缀，本地开发时地址为 <http://localhost:4321/jobpilot-website/>。
+
+安装包地址在 Actions 变量 `PUBLIC_DOWNLOAD_MACOS_URL` 与 `PUBLIC_DOWNLOAD_WINDOWS_URL` 中配置（Settings → Secrets and variables → Actions → Variables），配置后重新推送即可生效；未配置时下载页显示“即将提供”，不会生成无效链接。

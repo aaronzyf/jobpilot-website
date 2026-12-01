@@ -1,5 +1,6 @@
 ---
 import type { LandingCopy, Locale } from '../data/landing';
+import { withBase } from '../lib/paths';
 interface Props { copy: LandingCopy; locale: Locale }
 const { copy, locale } = Astro.props;
 ---
@@ -8,6 +9,6 @@ const { copy, locale } = Astro.props;
     <p class="eyebrow">{copy.closingLabel}</p>
     <h2 id="closing-title">{copy.closingTitle}</h2>
     <p class="closing-body">{copy.closingBody}</p>
-    <a class="btn btn-primary" href={locale === 'zh' ? '/download/' : '/en/download/'}>{copy.downloadAction}</a>
+    <a class="btn btn-primary" href={withBase(locale === 'zh' ? '/download/' : '/en/download/')}>{copy.downloadAction}</a>
   </div></div>
 </section>
