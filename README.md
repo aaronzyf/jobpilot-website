@@ -6,7 +6,7 @@ Jobpilot 的产品官网，使用 Astro 静态输出，按 Figma 的八个中英
 
 ```bash
 pnpm install
-pnpm dev      # http://localhost:4321
+pnpm dev      # http://localhost:4321/jobpilot-website/
 pnpm build    # 输出到 dist/
 ```
 
