@@ -1,35 +1,19 @@
 ---
-import { footer, site } from '../data/site';
+import DisplayControls from './DisplayControls.astro';
+import { sectionLinks, type LandingCopy, type Locale } from '../data/landing';
+interface Props { copy: LandingCopy; locale: Locale; page?: 'home' | 'download' }
+const { copy, locale, page = 'home' } = Astro.props;
+const homePath = locale === 'zh' ? '/' : '/en/';
 ---
-
 <footer class="site-footer">
   <div class="shell">
     <div class="footer-top">
-      <div class="footer-brand">
-        <a class="brand" href="#top">
-          <span class="brand-mark" aria-hidden="true">j</span>
-          <span>{site.name}</span>
-        </a>
-        <p>{footer.tagline} · v{site.version}</p>
-      </div>
-
-      <div class="footer-cols">
-        {footer.columns.map((col) => (
-          <div class="footer-col">
-            <h4>{col.title}</h4>
-            <ul>
-              {col.links.map((link) => (
-                <li><a href={link.href} rel={link.href.startsWith('http') ? 'noopener' : undefined}>{link.label}</a></li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
+      <div class="footer-brand"><a class="brand" href={page === 'home' ? '#top' : homePath} aria-label={copy.home}>jobpilot</a><p>{copy.tagline}</p></div>
+      <nav class="footer-links" aria-label={copy.navLabel}>
+        {copy.nav.map((label, i) => <a href={`${page === 'home' ? '' : homePath}${sectionLinks[i]}`}>{label}</a>)}
+        <a href={`${homePath}download/`} aria-current={page === 'download' ? 'page' : undefined}>{copy.download}</a>
+      </nav>
     </div>
-
-    <div class="footer-bottom">
-      <span>© 2026 Jobpilot</span>
-      <span>数据留在本机，选择留在自己手里。</span>
-    </div>
+    <div class="footer-bottom"><p>{copy.copyright}</p><DisplayControls copy={copy} locale={locale} footer /></div>
   </div>
 </footer>

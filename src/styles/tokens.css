@@ -1,44 +1,48 @@
 :root {
   color-scheme: dark;
+  --bg: #090b10;
+  --panel: #11151f;
+  --panel-2: #191f2d;
+  --line: #272e40;
+  --text: #f4f5fb;
+  --text-dim: #a1a9bd;
+  --accent: #899bff;
+  --accent-bright: #a6b2ff;
+  --accent-wash: #141a31;
+  --score-bg: #1c2545;
+  --profiles-bg: #111729;
+  --closing-bg: #131a31;
+  --green: #73dab3;
+  --amber: #f3c575;
+  --preview-line: #313a53;
+  --preview-shadow: rgba(0, 0, 0, .28);
+  --shell: 1200px;
+  --gutter: 40px;
+  --font-sans: 'Manrope', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, monospace;
+  --ease: cubic-bezier(.22, .68, .2, 1);
+}
 
-  /* 画布 */
-  --bg: #07080b;
-  --bg-soft: #0a0c11;
-  --panel: #0e1118;
-  --panel-2: #12151d;
-
-  /* 线与字 */
-  --line: rgba(255, 255, 255, 0.075);
-  --line-strong: rgba(255, 255, 255, 0.14);
-  --text: #e9ecf3;
-  --text-dim: #a9b0c1;
-  --text-mute: #707790;
-
-  /* 品牌色沿用桌面端：蓝紫为主，绿色/琥珀表示状态 */
-  --accent: #7c88f5;
-  --accent-bright: #aab1ff;
-  --accent-wash: rgba(124, 136, 245, 0.14);
-  --green: #45d19a;
-  --amber: #e5b25c;
-
-  --radius-sm: 8px;
-  --radius: 14px;
-  --radius-lg: 20px;
-
-  --shell: 1220px;
-  --gutter: 32px;
-  --section-y: 120px;
-
-  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'PingFang SC',
-    'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;
-  --font-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
-
-  --ease: cubic-bezier(0.22, 0.68, 0.2, 1);
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #fafbff;
+  --panel: #fff;
+  --panel-2: #f4f6fb;
+  --line: #dee3ef;
+  --text: #171e30;
+  --text-dim: #606b81;
+  --accent: #6074ed;
+  --accent-bright: #485ed9;
+  --accent-wash: #ecf0ff;
+  --score-bg: #edf0ff;
+  --profiles-bg: #eef1fc;
+  --closing-bg: #e9edff;
+  --green: #24785e;
+  --amber: #91611a;
+  --preview-line: #cdd4e7;
+  --preview-shadow: rgba(77, 93, 176, .14);
 }
 
 @media (max-width: 760px) {
-  :root {
-    --gutter: 20px;
-    --section-y: 78px;
-  }
+  :root { --gutter: 24px; }
 }

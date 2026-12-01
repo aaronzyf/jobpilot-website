@@ -17,5 +17,5 @@ const { src, alt, title = 'jobpilot — 本地工作台', tag = '', loading = 'l
     <span class="window-title">{title}</span>
     {tag && <span class="window-tag">{tag}</span>}
   </div>
-  <img src={src} alt={alt} loading={loading} decoding="async" />
+  <div class="window-content"><img src={src} alt={alt} width="1440" height="900" loading={loading} decoding="async" fetchpriority={loading === 'eager' ? 'high' : 'auto'} /></div>
 </div>

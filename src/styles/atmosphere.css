@@ -1,0 +1,63 @@
+.hero,
+.download-page { position: relative; isolation: isolate; }
+.hero { overflow: clip; }
+.hero-inner,
+.download-page > section,
+.download-back { position: relative; z-index: 1; }
+
+.hero-atmosphere {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 820px;
+  max-height: 100%;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+  contain: layout paint;
+  --glow-blue: rgba(92, 119, 255, .19);
+  --glow-violet: rgba(140, 98, 240, .14);
+  --halo: rgba(109, 139, 255, .08);
+  --particle: #a6b2ff;
+  --particle-opacity: .55;
+  mask-image: linear-gradient(transparent 0%, #000 12%, #000 62%, transparent 100%);
+}
+
+.atmosphere-glow { position: absolute; width: min(880px, 90vw); aspect-ratio: 1; border-radius: 50%; }
+.atmosphere-glow-blue { left: -16%; top: -52%; background: radial-gradient(ellipse, var(--glow-blue), transparent 67%); animation: atmosphere-breathe 19s ease-in-out infinite alternate; }
+.atmosphere-glow-violet { right: -14%; top: -30%; background: radial-gradient(ellipse, var(--glow-violet), transparent 67%); animation: atmosphere-breathe 23s ease-in-out -9s infinite alternate-reverse; }
+.atmosphere-halo { position: absolute; left: 50%; top: -120px; width: min(1080px, 120vw); height: 700px; transform: translateX(-50%); background: radial-gradient(ellipse at center, var(--halo), transparent 66%); }
+.atmosphere-particles { position: absolute; inset: 0; }
+.atmosphere-particles span { position: absolute; left: var(--x); top: var(--y); width: var(--size); height: var(--size); border-radius: 50%; background: var(--particle); opacity: .25; box-shadow: 0 0 12px 2px var(--halo); animation: atmosphere-drift var(--duration) ease-in-out var(--delay) infinite; }
+
+[data-theme='light'] .hero-atmosphere {
+  --glow-blue: rgba(96, 116, 237, .14);
+  --glow-violet: rgba(155, 121, 239, .11);
+  --halo: rgba(109, 139, 255, .05);
+  --particle: #6074ed;
+  --particle-opacity: .35;
+}
+
+@keyframes atmosphere-breathe {
+  from { transform: translate3d(0, 0, 0) scale(.94); opacity: .7; }
+  to { transform: translate3d(7%, 5%, 0) scale(1.08); opacity: 1; }
+}
+
+@keyframes atmosphere-drift {
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: .12; }
+  45% { transform: translate3d(12px, -28px, 0); opacity: var(--particle-opacity); }
+  70% { transform: translate3d(-8px, -44px, 0); opacity: .2; }
+}
+
+@media (max-width: 760px) {
+  .hero-atmosphere { height: 740px; }
+  .atmosphere-glow { width: 650px; }
+  .atmosphere-glow-blue { top: -55%; left: -100%; }
+  .atmosphere-glow-violet { top: -30%; right: -100%; }
+  .atmosphere-particles span:nth-child(2n) { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-atmosphere * { animation: none !important; }
+  .atmosphere-particles span { opacity: .2; }
+}

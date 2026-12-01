@@ -1,0 +1,23 @@
+---
+import type { LandingCopy } from '../data/landing';
+interface Props { copy: LandingCopy }
+const { copy } = Astro.props;
+---
+<section class="workspace" aria-labelledby="workspace-title">
+  <div class="shell workspace-grid">
+    <div class="workspace-copy">
+      <p class="eyebrow">{copy.workspaceLabel}</p>
+      <h2 class="display" id="workspace-title">{copy.workspaceTitle}</h2>
+      <p class="workspace-body">{copy.workspaceBody}</p>
+      <ul class="capabilities">{copy.capabilities.map(item => <li><span aria-hidden="true">✓</span>{item}</li>)}</ul>
+    </div>
+    <div class="profiles-panel">
+      <p class="profiles-label">{copy.profilesLabel}</p>
+      {copy.profiles.map((profile, i) => <article class:list={['profile-card', { active: i === 0 }]}>
+        <div class="profile-identity"><h3>{profile.name}</h3>{i === 0 && <span>{copy.active}</span>}</div>
+        <p class="profile-role">{profile.role}</p>
+        <div class="profile-stats"><span>{copy.applied} {profile.applied}</span><span>{copy.interviews} {profile.interviews}</span><span>{copy.threshold} {profile.threshold}</span></div>
+      </article>)}
+    </div>
+  </div>
+</section>

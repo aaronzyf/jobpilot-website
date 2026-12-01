@@ -1,0 +1,18 @@
+---
+import '../styles/atmosphere.css';
+
+const particles = [
+  [7, 18, 3, 16, -8], [15, 63, 2, 21, -15], [22, 30, 2, 18, -4],
+  [29, 79, 3, 24, -18], [35, 12, 2, 20, -11], [42, 55, 2, 26, -6],
+  [49, 86, 3, 19, -14], [56, 21, 2, 23, -3], [63, 68, 2, 18, -10],
+  [70, 38, 3, 25, -19], [77, 84, 2, 21, -7], [84, 15, 3, 24, -12],
+  [91, 58, 2, 17, -5], [12, 88, 2, 22, -16], [88, 79, 3, 26, -9],
+  [53, 44, 2, 20, -13], [32, 47, 2, 25, -20], [73, 7, 2, 19, -2],
+];
+---
+<div class="hero-atmosphere" aria-hidden="true">
+  <div class="atmosphere-glow atmosphere-glow-blue"></div>
+  <div class="atmosphere-glow atmosphere-glow-violet"></div>
+  <div class="atmosphere-halo"></div>
+  <div class="atmosphere-particles">{particles.map(([x, y, size, duration, delay]) => <span style={`--x:${x}%;--y:${y}%;--size:${size}px;--duration:${duration}s;--delay:${delay}s`}></span>)}</div>
+</div>

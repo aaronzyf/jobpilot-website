@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from './Nav.astro';
+import Hero from './Hero.astro';
+import TrustBar from './TrustBar.astro';
+import FeatureBlock from './FeatureBlock.astro';
+import Pipeline from './Pipeline.astro';
+import Workspace from './Workspace.astro';
+import Faq from './Faq.astro';
+import Download from './Download.astro';
+import SiteFooter from './SiteFooter.astro';
+import { landing, type Locale } from '../data/landing';
+
+interface Props { locale?: Locale }
+const { locale = 'zh' } = Astro.props;
+const copy = landing[locale];
+---
+<Base title={copy.title} description={copy.description} locale={locale}>
+  <Nav copy={copy} locale={locale} />
+  <main id="main">
+    <Hero copy={copy} locale={locale} />
+    <TrustBar copy={copy} />
+    <section class="features" id="features" aria-labelledby="features-title">
+      <div class="shell features-inner">
+        <p class="eyebrow">{copy.featuresLabel}</p>
+        <div class="section-head">
+          <h2 class="display" id="features-title">{copy.featuresTitle}</h2>
+          <p>{copy.featuresBody}</p>
+        </div>
+        <div class="feature-row feature-row-first">
+          <FeatureBlock copy={copy} index={0} />
+          <FeatureBlock copy={copy} index={1} />
+        </div>
+        <div class="feature-row feature-row-second">
+          <FeatureBlock copy={copy} index={2} />
+          <FeatureBlock copy={copy} index={3} />
+        </div>
+      </div>
+    </section>
+    <Pipeline copy={copy} />
+    <Workspace copy={copy} />
+    <Faq copy={copy} />
+    <Download copy={copy} locale={locale} />
+  </main>
+  <SiteFooter copy={copy} locale={locale} />
+</Base>

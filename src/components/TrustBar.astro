@@ -1,15 +1,13 @@
 ---
-import { reasons } from '../data/site';
+import type { LandingCopy } from '../data/landing';
+interface Props { copy: LandingCopy }
+const { copy } = Astro.props;
 ---
-
-<section class="why" id="why">
-  <div class="shell why-grid">
-    {reasons.map((item, i) => (
-      <div class="why-item reveal" style={`--delay:${i * 90}ms`}>
-        <span class="why-index">{item.index}</span>
-        <h3>{item.title}</h3>
-        <p>{item.body}</p>
-      </div>
-    ))}
+<section class="sources" aria-label={copy.sources}>
+  <div class="shell sources-inner">
+    <p>{copy.sources}</p>
+    <ul class="source-list" aria-label="BOSS直聘, LinkedIn, Greenhouse, Ashby">
+      {['BOSS直聘', 'LinkedIn', 'Greenhouse', 'Ashby'].map(source => <li>{source}</li>)}
+    </ul>
   </div>
 </section>

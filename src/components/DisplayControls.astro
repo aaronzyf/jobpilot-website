@@ -1,0 +1,17 @@
+---
+import type { LandingCopy, Locale } from '../data/landing';
+interface Props { copy: LandingCopy; locale: Locale; footer?: boolean }
+const { copy, locale, footer = false } = Astro.props;
+const pagePath = Astro.url.pathname.replace(/^\/en(?=\/|$)/, '') || '/';
+const alternatePath = locale === 'zh' ? `/en${pagePath}` : pagePath;
+---
+<div class:list={['display-controls', { 'footer-controls': footer }]}>
+  <a class="language-control" href={alternatePath} lang={locale === 'zh' ? 'en' : 'zh-CN'} hreflang={locale === 'zh' ? 'en' : 'zh-CN'} aria-label={copy.languageLabel}>
+    {footer ? copy.languageFooter : copy.language}
+  </a>
+  <button type="button" class="theme-control" data-theme-toggle aria-label={copy.light} data-light-label={copy.light} data-dark-label={copy.dark} aria-pressed="false">
+    <span class="theme-light-icon" aria-hidden="true">☼</span>
+    <span class="theme-dark-icon" aria-hidden="true">☾</span>
+    {footer && <><span class="theme-light-label">{copy.light}</span><span class="theme-dark-label">{copy.dark}</span></>}
+  </button>
+</div>

@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from './Nav.astro';
+import SiteFooter from './SiteFooter.astro';
+import HeroAtmosphere from './HeroAtmosphere.astro';
+import { landing, type Locale } from '../data/landing';
+import { downloadCopy, installers } from '../data/downloads';
+import '../styles/download.css';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const copy = landing[locale];
+const downloads = downloadCopy[locale];
+const homePath = locale === 'zh' ? '/' : '/en/';
+---
+<Base title={downloads.title} description={downloads.description} locale={locale} preloadProduct={false}>
+  <Nav copy={copy} locale={locale} page="download" />
+  <main id="main" class="download-page">
+    <HeroAtmosphere />
+    <section class="download-hero shell" aria-labelledby="download-title">
+      <p class="release-badge">{downloads.eyebrow}</p>
+      <h1 id="download-title"><span>{downloads.heading[0]}</span><span>{downloads.heading[1]}</span></h1>
+      <p class="download-intro">{downloads.intro}</p>
+    </section>
+    <section class="download-platforms shell" aria-label={downloads.choose}>
+      <div class="download-grid">
+        {downloads.platforms.map(platform => {
+          const url = installers[platform.id as keyof typeof installers];
+          return <article class="platform-card" aria-labelledby={`${platform.id}-title`}>
+            <div class="platform-card-top">
+              <span class="platform-symbol" aria-hidden="true">{platform.symbol}</span>
+              <span class:list={['platform-status', { available: !!url }]}><span aria-hidden="true">●</span>{url ? downloads.available : downloads.coming}</span>
+            </div>
+            <div class="platform-heading"><p class="eyebrow">{downloads.platformLabel}</p><h2 id={`${platform.id}-title`}>{platform.name}</h2></div>
+            <div class="platform-description"><h3>{platform.label}</h3><p>{platform.body}</p></div>
+            <div class="platform-actions">
+              {url
+                ? <a class="btn btn-primary installer-link" href={url} aria-label={platform.action} data-platform={platform.id}>{platform.action}<span aria-hidden="true">↓</span></a>
+                : <button class="btn installer-unavailable" type="button" disabled aria-describedby={`${platform.id}-note`}>{platform.action}<span aria-hidden="true">↓</span></button>}
+              <p id={`${platform.id}-note`}>{url ? platform.hint : platform.pending}</p>
+            </div>
+          </article>;
+        })}
+      </div>
+      {(!installers.macos || !installers.windows) && <p class="download-availability">{downloads.unavailable}</p>}
+    </section>
+    <section class="download-setup" aria-labelledby="download-setup-title">
+      <div class="shell">
+        <div class="download-setup-heading"><p class="eyebrow">{downloads.stepsLabel}</p><h2 class="display" id="download-setup-title">{downloads.stepsTitle}</h2></div>
+        <ol class="setup-steps">{downloads.steps.map((step, i) => <li class="setup-step"><div class="step-number"><span>{String(i + 1).padStart(2, '0')}</span></div><h3>{step.title}</h3><p>{step.body}</p></li>)}</ol>
+      </div>
+    </section>
+    <div class="download-back shell"><a class="btn btn-ghost" href={`${homePath}#product`}>{downloads.back}</a></div>
+  </main>
+  <SiteFooter copy={copy} locale={locale} page="download" />
+</Base>

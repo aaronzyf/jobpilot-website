@@ -1,45 +1,17 @@
 ---
-import WindowFrame from './WindowFrame.astro';
-import { pipeline } from '../data/site';
+import type { LandingCopy } from '../data/landing';
+interface Props { copy: LandingCopy }
+const { copy } = Astro.props;
+const labels = ['RESUME', 'CONNECT', 'MOVE FORWARD'];
 ---
-
-<section class="pipeline" id="pipeline">
-  <div class="shell">
-    <div class="pipeline-head">
-      <div class="section-head reveal">
-        <span class="eyebrow">{pipeline.eyebrow}</span>
-        <h2 class="display">{pipeline.title}</h2>
-        <p>{pipeline.lede}</p>
-      </div>
-      <div class="mono reveal">
-        每渠道独立计时<br />
-        全局令牌桶限流<br />
-        cursor 断点续爬
-      </div>
-    </div>
-
-    <ol class="steps">
-      {pipeline.steps.map((step, i) => (
-        <li class="step reveal" style={`--delay:${i * 70}ms`}>
-          <span class="step-index">{step.index}</span>
-          <h3>{step.title}</h3>
-          <p>{step.body}</p>
-          <span class="step-note">{step.note}</span>
-        </li>
-      ))}
+<section class="workflow" id="workflow" aria-labelledby="workflow-title">
+  <div class="shell workflow-inner">
+    <div class="workflow-heading"><p class="eyebrow">{copy.workflowLabel}</p><h2 class="display" id="workflow-title">{copy.workflowTitle}</h2></div>
+    <ol class="setup-steps">
+      {copy.steps.map((step, i) => <li class="setup-step">
+        <div class="step-number"><span>{String(i + 1).padStart(2, '0')}</span><span>/ {labels[i]}</span></div>
+        <h3>{step.title}</h3><p>{step.body}</p>
+      </li>)}
     </ol>
-
-    <div class="pipeline-shot reveal">
-      <WindowFrame
-        src={pipeline.shot.src}
-        alt={pipeline.shot.alt}
-        title="jobpilot — 岗位池"
-        tag="匹配分项"
-      />
-      <div class="shot-cap">
-        <span>{pipeline.shot.caption}</span>
-        <span>04 / 岗位池</span>
-      </div>
-    </div>
   </div>
 </section>

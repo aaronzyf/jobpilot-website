@@ -1,35 +1,25 @@
 ---
-import WindowFrame from './WindowFrame.astro';
-import type { Feature } from '../data/site';
-
-interface Props {
-  feature: Feature;
-}
-
-const { feature } = Astro.props;
+import type { LandingCopy } from '../data/landing';
+interface Props { copy: LandingCopy; index: number }
+const { copy, index } = Astro.props;
+const feature = copy.features[index];
+const kinds = ['discover', 'apply', 'conversations', 'interviews'];
 ---
-
-<article class:list={['feature', feature.flip && 'flip', feature.wide && 'wide']}>
-  <div class="feature-copy reveal">
-    <span class="feature-label">{feature.index}<span>{feature.label}</span></span>
-    <h3>{feature.title}</h3>
-    <p>{feature.body}</p>
-    <ul class="points">
-      {feature.points.map((point) => <li>{point}</li>)}
-    </ul>
-  </div>
-
-  <div class:list={['feature-media reveal', feature.shots.length > 1 && 'two']}>
-    {feature.shots.map((shot, i) => (
-      <div>
-        <WindowFrame src={shot.src} alt={shot.alt} title={`jobpilot — ${feature.label}`} />
-        {feature.shots.length === 1 && (
-          <div class="shot-cap">
-            <span>{shot.caption}</span>
-            <span>{feature.index} / {feature.label}</span>
-          </div>
-        )}
-      </div>
-    ))}
-  </div>
+<article class:list={['feature-card', kinds[index]]}>
+  <div class="feature-label"><span>{String(index + 1).padStart(2, '0')}</span><span>{feature.label}</span></div>
+  <h3>{feature.title}</h3>
+  <p class="feature-body">{feature.body}</p>
+  {index === 0 && <div class="detail-crop jobs-crop"><img src="/screenshots/figma-jobs.png" alt={copy.jobsAlt} width="1440" height="900" loading="lazy" decoding="async" /></div>}
+  {index === 1 && <div class="threshold-panel">
+    <div class="threshold-values"><span>{copy.cutoff}</span><span>{copy.auto}</span></div>
+    <div class="threshold-track" aria-hidden="true"><i></i><i></i><i></i></div>
+    {[92, 81, 18].map((score, i) => <div class:list={['match-decision', `decision-${i}`]}><strong>{score}</strong><span>{copy.decisions[i]}</span></div>)}
+  </div>}
+  {index === 2 && <div class="conversation-panel">
+    <p class="conversation-label">{copy.conversationLabel}</p>
+    <p class="message recruiter">{copy.recruiter}</p>
+    <p class="message reply">{copy.reply}</p>
+    <p class="conversation-note">{copy.conversationNote}</p>
+  </div>}
+  {index === 3 && <div class="detail-crop interviews-crop"><img src="/screenshots/figma-interviews.png" alt={copy.interviewsAlt} width="1440" height="900" loading="lazy" decoding="async" /></div>}
 </article>

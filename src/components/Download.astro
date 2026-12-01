@@ -1,20 +1,13 @@
 ---
-import { download } from '../data/site';
+import type { LandingCopy, Locale } from '../data/landing';
+interface Props { copy: LandingCopy; locale: Locale }
+const { copy, locale } = Astro.props;
 ---
-
-<section class="get shell" id="download">
-  <div class="get-panel reveal">
-    <div class="get-copy">
-      <span class="eyebrow">{download.eyebrow}</span>
-      <h2 class="display">{download.title}</h2>
-      <p>{download.lede}</p>
-    </div>
-    <div class="get-actions">
-      <a class="btn btn-primary" href={download.primary.href} rel="noopener">
-        {download.primary.label}<span class="arrow" aria-hidden="true">↗</span>
-      </a>
-      <a class="btn btn-ghost" href={download.secondary.href} rel="noopener">{download.secondary.label}</a>
-      <span class="get-note">{download.note}</span>
-    </div>
-  </div>
+<section class="closing" aria-labelledby="closing-title">
+  <div class="shell"><div class="closing-panel">
+    <p class="eyebrow">{copy.closingLabel}</p>
+    <h2 id="closing-title">{copy.closingTitle}</h2>
+    <p class="closing-body">{copy.closingBody}</p>
+    <a class="btn btn-primary" href={locale === 'zh' ? '/download/' : '/en/download/'}>{copy.downloadAction}</a>
+  </div></div>
 </section>

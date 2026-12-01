@@ -1,59 +1,75 @@
 ---
 import '../styles/main.css';
+import { landing, type Locale } from '../data/landing';
 
 interface Props {
   title: string;
   description: string;
+  locale?: Locale;
+  preloadProduct?: boolean;
 }
 
-const { title, description } = Astro.props;
+const { title, description, locale = 'zh', preloadProduct = true } = Astro.props;
+const copy = landing[locale];
+const pagePath = Astro.url.pathname.replace(/^\/en(?=\/|$)/, '') || '/';
 ---
 
 <!doctype html>
-<html lang="zh-CN">
+<html lang={locale === 'zh' ? 'zh-CN' : 'en'} data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#07080b" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#090b10" />
+    <meta name="color-scheme" content="dark light" />
+    <script is:inline>
+      try {
+        const theme = localStorage.getItem('jobpilot-theme');
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+      } catch {}
+      const currentTheme = document.documentElement.dataset.theme;
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', currentTheme === 'light' ? '#fafbff' : '#090b10');
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:locale" content={locale === 'zh' ? 'zh_CN' : 'en_US'} />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preload" as="image" href="/screenshots/dashboard-zh-dark.png" />
+    <link rel="alternate" hreflang="zh-CN" href={pagePath} />
+    <link rel="alternate" hreflang="en" href={`/en${pagePath}`} />
+    {preloadProduct && <link rel="preload" as="image" href="/screenshots/figma-dashboard.png" />}
   </head>
   <body>
-    <a class="skip-link" href="#main">跳到主要内容</a>
+    <a class="skip-link" href="#main">{copy.skip}</a>
     <slot />
 
     <script>
-      // 顶栏滚动态 + 入场动画。没有框架依赖，减少首屏脚本体积。
-      const nav = document.querySelector('.site-nav');
-      const onScroll = () => nav?.classList.toggle('is-scrolled', window.scrollY > 12);
-      onScroll();
-      window.addEventListener('scroll', onScroll, { passive: true });
-
-      const items = document.querySelectorAll('.reveal');
-      if (!('IntersectionObserver' in window)) {
-        items.forEach((el) => el.classList.add('in'));
-      } else {
-        const io = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                entry.target.classList.add('in');
-                io.unobserve(entry.target);
-              }
-            });
-          },
-          { rootMargin: '0px 0px -8% 0px', threshold: 0.12 },
-        );
-        items.forEach((el) => io.observe(el));
+      const controls = document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]');
+      function updateThemeControls() {
+        const light = document.documentElement.dataset.theme === 'light';
+        controls.forEach(control => {
+          control.setAttribute('aria-label', (light ? control.dataset.darkLabel : control.dataset.lightLabel) ?? 'Switch theme');
+          control.setAttribute('aria-pressed', String(light));
+        });
+        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', light ? '#fafbff' : '#090b10');
       }
+      controls.forEach(control => control.addEventListener('click', () => {
+        const theme = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+        document.documentElement.dataset.theme = theme;
+        try { localStorage.setItem('jobpilot-theme', theme); } catch {}
+        updateThemeControls();
+      }));
+      window.addEventListener('storage', event => {
+        if (event.key !== 'jobpilot-theme') return;
+        document.documentElement.dataset.theme = event.newValue === 'light' ? 'light' : 'dark';
+        updateThemeControls();
+      });
+      updateThemeControls();
     </script>
   </body>
 </html>
