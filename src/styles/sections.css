@@ -2,7 +2,7 @@
 .site-nav { padding-block: 24px; }
 .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; font-size: 24px; font-weight: 700; line-height: 1.55; }
-.brand-mark { width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; background: #899bff; color: #111733; border-radius: 9px; font-size: 24px; }
+.brand-mark { width: 32px; height: 32px; flex: none; display: block; }
 .nav-links { display: flex; align-items: center; gap: 30px; color: var(--text-dim); font-size: 14px; }
 .nav-links a:hover, .footer-links a:hover { color: var(--accent-bright); }
 .nav-actions { display: flex; align-items: center; gap: 12px; }
