@@ -9,7 +9,7 @@ const homePath = withBase(locale === 'zh' ? '/' : '/en/');
 <footer class="site-footer">
   <div class="shell">
     <div class="footer-top">
-      <div class="footer-brand"><a class="brand" href={page === 'home' ? '#top' : homePath} aria-label={copy.home}><img class="brand-mark" src={withBase('/brand.svg')} alt="" aria-hidden="true" /><span>jobpilot</span></a><p>{copy.tagline}</p></div>
+      <div class="footer-brand"><a class="brand" href={page === 'home' ? '#top' : homePath} aria-label={copy.home}><img class="brand-mark" src={withBase('/brand.svg')} alt="" aria-hidden="true" /><span>Jobpilot</span></a><p>{copy.tagline}</p></div>
       <nav class="footer-links" aria-label={copy.navLabel}>
         {copy.nav.map((label, i) => <a href={`${page === 'home' ? '' : homePath}${sectionLinks[i]}`}>{label}</a>)}
         <a href={`${homePath}download/`} aria-current={page === 'download' ? 'page' : undefined}>{copy.download}</a>

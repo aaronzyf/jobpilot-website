@@ -9,7 +9,7 @@ const homePath = withBase(locale === 'zh' ? '/' : '/en/');
 <header class="site-nav" id="top">
   <div class="shell nav-inner">
     <a class="brand" href={page === 'home' ? '#top' : homePath} aria-label={copy.home}>
-      <img class="brand-mark" src={withBase('/brand.svg')} alt="" aria-hidden="true" /><span>jobpilot</span>
+      <img class="brand-mark" src={withBase('/brand.svg')} alt="" aria-hidden="true" /><span>Jobpilot</span>
     </a>
     <nav class="nav-links" aria-label={copy.navLabel}>
       {copy.nav.map((label, i) => <a href={`${page === 'home' ? '' : homePath}${sectionLinks[i]}`}>{label}</a>)}
