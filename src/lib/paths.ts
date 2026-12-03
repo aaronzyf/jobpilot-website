@@ -1,7 +1,7 @@
 /**
- * GitHub Pages serves this repository from a project subpath. Every link to a
- * page or a file in `public/` goes through here so the same source works both
- * on localhost and at /jobpilot-website/.
+ * Routes page links and `public/` assets through Astro's configured base.
+ * The site is deployed at its own domain root, so the base is usually empty;
+ * keeping this helper makes local dev and any future subpath deployment work.
  */
 export const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 

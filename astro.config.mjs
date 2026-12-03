@@ -1,9 +1,9 @@
 import { defineConfig } from 'astro/config';
 
-// Deployed as a GitHub Pages project site: https://aaronzyf.github.io/jobpilot-website/
+// Deployed as a GitHub Pages project site at its own domain: https://jobpilot.aaronzyf.com/
 export default defineConfig({
-  site: 'https://aaronzyf.github.io',
-  base: '/jobpilot-website',
+  site: 'https://jobpilot.aaronzyf.com',
+  base: '/',
   build: {
     inlineStylesheets: 'auto',
   },

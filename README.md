@@ -6,7 +6,7 @@ Jobpilot 的产品官网，使用 Astro 静态输出，按 Figma 的八个中英
 
 ```bash
 pnpm install
-pnpm dev      # http://localhost:4321/jobpilot-website/
+pnpm dev      # http://localhost:4321/
 pnpm build    # 输出到 dist/
 ```
 
@@ -45,8 +45,8 @@ public/screenshots/      产品实拍截图（源文件在仓库根 screenshots/
 
 ## 部署
 
-站点发布在 GitHub Pages 项目页：<https://aaronzyf.github.io/jobpilot-website/>。推送到 `main` 分支后，`.github/workflows/deploy.yml` 会自动构建并发布；也可在 Actions 页面手动触发。
+站点发布在独立域名：<https://jobpilot.aaronzyf.com/>。推送到 `main` 分支后，`.github/workflows/deploy.yml` 会自动构建并发布；也可在 Actions 页面手动触发。
 
-站点运行在 `/jobpilot-website/` 子路径下。所有页面链接和 `public/` 资源引用都通过 `src/lib/paths.ts` 添加站点前缀，本地开发时地址为 <http://localhost:4321/jobpilot-website/>。
+站点运行在域名根路径下。所有页面链接和 `public/` 资源引用都通过 `src/lib/paths.ts` 读取 Astro 的 `base` 配置，本地开发时地址为 <http://localhost:4321/>。
 
 安装包地址在 Actions 变量 `PUBLIC_DOWNLOAD_MACOS_URL` 与 `PUBLIC_DOWNLOAD_WINDOWS_URL` 中配置（Settings → Secrets and variables → Actions → Variables），配置后重新推送即可生效；未配置时下载页显示“即将提供”，不会生成无效链接。
